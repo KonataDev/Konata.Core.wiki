@@ -32,11 +32,11 @@
   For reserved items please set them to 0x00. The length of each item is 2 bytes.
 
   ```
-  |Ver  |Seq  |Flg  |Arg  |
-  +--+--+--+--+--+--+--+--+
-  |01|00|E9|00|00|00|01|00|
-  +--+--+--+--+--+--+--+--+
-  0     2     4     6     8
+  |Ver  |Seq  |Flg  |Arg  |X    |X    |
+  +--+--+--+--+--+--+--+--+--+--+--+--+
+  |01|00|E9|00|00|00|01|00|--|--|--|--|
+  +--+--+--+--+--+--+--+--+--+--+--+--+
+  0     2     4     6     8     A     C
   ```
   
   1. The `protocol version`, which contains an unsigned short in little-endian.  
@@ -112,10 +112,11 @@
 
   #### FooBar
   ```
-  1C 00 00 00 01 00 E9 00    ......é.
-  00 00 01 00 00 00 00 00    ........
-  03 46 6F 6F 03 46 6F 6F    .Foo.Foo
-  03 00 00 00 42 61 72 6D    ....Barm
+  27 00 00 00 01 00 E9 00    #.....é.
+  00 00 02 00 00 00 00 00    ........
+  03 46 6F 6F 01 78 03 00    .Foo.x..
+  00 00 46 6F 6F 01 79 03    ..Foo.y.
+  00 00 00 42 61 72 6C       ...Barl
   ```
   The pseudo code in C
   ```C
