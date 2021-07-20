@@ -42,7 +42,7 @@
   1. The `protocol version`, which contains an unsigned short in little-endian.  
   In this example, the version is `1`.
 
-  2. The event `sequence`, which contains an unsigned short in little endian.
+  2. The event `sequence`, which contains an unsigned short in little endian.  
   While the sequence comes up to the max value(65535), will be turned to 0 in the next event.  
   In this example, the sequence is `233`.
 
@@ -55,11 +55,11 @@
 
   | Name | Value |
   | ---- | ----- |
-  | No Return | 0 |
+  | Need Return | 1 |
 
   #### Name
 
-  > The event name is head of 1 byte length and without '\0' cut off.
+  > The event name has 1 byte for length ahead and without '\0' cut off.
 
   ```
   |L.|Name    |
