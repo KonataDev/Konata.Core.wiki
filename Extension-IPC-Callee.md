@@ -3,12 +3,12 @@
 + [Structure](#Structure)
   - [Length](#Length)
   - [Metadata](#Metadata)
-  - [Return](#Return)
+  - [Result](#Result)
   - [Checksum](#Checksum)
 + [Example](#Example)
   - [OnStartUp](#OnStartUp)
 
-> If the flag of the caller's event has been set to `No Return`, the callee can do not respond to the caller.
+> If the flag of the caller's event is set to `Need Result`, the callee must respond to the caller else can ignore it.
 
 ### Structure
 
@@ -47,6 +47,18 @@
   3. The event `flag`, the callee must set it to `0`.
 
   4. The `argument count`, the callee must set it to `0`.
+
+  #### Result
+  > Raw result data with no length ahead.
+
+  ```
+  |Result     |
+  +--+--+--+--+
+  |01|00|00|00|
+  +--+--+--+--+
+  0     2     4
+  ```
+  In this example, the result value is `1` or `true`, depends on the caller's how to parse it.
 
   #### Checksum
 
