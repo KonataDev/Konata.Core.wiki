@@ -46,19 +46,19 @@
 
   3. The event `flag`, the callee must set it to `0`.
 
-  4. The `argument count`, the callee must set it to `0`.
+  4. The `argument count`, the callee must set it to `1`.
 
   #### Result
-  > Raw result data with no length ahead.
+  > Raw result data with 0x00 0x00 and its length ahead.
 
   ```
-  |Result     |
-  +--+--+--+--+
-  |01|00|00|00|
-  +--+--+--+--+
-  0     2     4
+  |Zero |Len        |Result     |
+  +--+--+--+--+--+--+--+--+--+--+
+  |00|00|04|00|00|00|01|00|00|00|
+  +--+--+--+--+--+--+--+--+--+--+
+  0     2     4     6     8     A
   ```
-  In this example, the result value is `1` or `true`, depends on the caller's how to parse it.
+  In this example, the result value can be `1` or `true`, depends on the event convention.
 
   #### Checksum
 
