@@ -7,8 +7,7 @@ Poke a member of the group.
   | Name | C Type | Description |
   | -- | -- | -- |
   | Bot | uint32_t | Bot account |
-  | Group | uint32_t | Group uin |
-  | Member| uint32_t | Member uin |
+  | Friend | uint32_t | Friend uin |
 
 ## Return
 
@@ -18,4 +17,4 @@ Poke a member of the group.
   | -- | -- |
   | SUCCESS<br/>0 | Operation successfully. |
   | FAILED<br/>-1 | Operation failed. |
-  | DISABLED<br/>-2 | Member disabled him this function. |
+  | DISABLED<br/>-2 | Friend disabled him this function. |

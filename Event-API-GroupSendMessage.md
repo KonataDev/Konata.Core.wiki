@@ -8,7 +8,6 @@ Send or reply a message to a group.
   | -- | -- | -- |
   | Bot | uint32_t | Bot account |
   | Group | uint32_t | Group uin |
-  | Member| uint32_t | Member uin |
   | Message | const char* | Message content encoded in UTF8 |
   | MessageId | uint32_t | Message identifier<sup>[1]</sup> |
 
